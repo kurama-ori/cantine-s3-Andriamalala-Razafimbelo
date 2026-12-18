@@ -30,7 +30,7 @@ Flight::route('GET /', function () {
 Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();
     $donnees = Flight::request()->data->getData();   // tableau : nom du champ => valeur
-    $client = $donnees['client'] ?? '';              // '' si le champ est absent
+    $client = trim($donnees['client'] ?? '');              // '' si le champ est absent
     $menu = $donnees['menu'];              // '' si le champ est absent
     $couverts = $donnees['couverts'] ;
 

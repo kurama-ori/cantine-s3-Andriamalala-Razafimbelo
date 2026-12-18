@@ -14,14 +14,16 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| 2026-12-18 15:26 | T1 |  | | |
-| | | | | |
+| 2026-12-18 15:26 | T1 | 67f682c | 1-24 | |
 | | | | | |
 
 ## Difficultés rencontrées
 
-(Un problème, la cause trouvée, la solution.)
+probleme : conversion en date
+cause : probleme dans les if :
+solution : dans enonce il y a des models
 
 ## Apprentissages
 
-(Deux ou trois phrases : une notion maintenant comprise, une erreur à ne plus faire.)
+conversion en date apprise  
+Connection base sqlite .
