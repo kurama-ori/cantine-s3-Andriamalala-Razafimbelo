@@ -14,7 +14,7 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| 2026-12-18 15:26 | T1 | a0cf2c1  | 1-9 | |
+| 2026-12-18 15:26 | T1 et T2 | a0cf2c1  | 1-9 |ETU005042 : Mety en gros |
 | | | | | |
 
 ## Difficultés rencontrées

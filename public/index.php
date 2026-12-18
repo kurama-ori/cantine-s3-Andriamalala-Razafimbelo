@@ -21,26 +21,61 @@ Flight::route('GET /', function () {
     ]);
 });
 
+//// fonction 
 
+function verifierR3($dateDuJour, $dateDebut) {
+    $date_Jour  = new DateTime($dateDuJour);
+    $date_Debut = new DateTime($dateDebut);
+
+    $diff = $date_Jour->diff($date_Debut);
+
+    if ($diff->invert === 1 || $diff->days < 2) {
+        return "R3 : Erreur dans la saisie de date.";
+    }
+
+    return null;
+}
+
+function verifierR4($pdo, $debut, $fin, $couverts) {
+    $jour = new DateTime($debut);
+    $fin  = new DateTime($fin);
+
+    $req = $pdo->prepare(
+        "SELECT SUM(couverts) FROM reservations
+         WHERE statut = 'confirmee'
+         AND date_debut <= ?
+         AND date_fin >= ?"
+    );
+
+    while ($jour <= $fin) {
+        $date = $jour->format('Y-m-d');
+
+        $req->execute([$date, $date]);
+        $total = (int) $req->fetchColumn();
+
+        if ($total + $couverts > 120) {
+            return "R4 : Capacité dépassée.";
+        }
+
+        $jour->modify('+1 day');
+    }
+
+    return null;
+}
 
 /////////////////////////// Post /reserver
 
-
-
 Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();
-    $donnees = Flight::request()->data->getData();   // tableau : nom du champ => valeur
-    $client = trim($donnees['client'] ?? '');              // '' si le champ est absent
-    $menu = $donnees['menu'];              // '' si le champ est absent
-    $couverts = $donnees['couverts'] ;
+    $donnees = Flight::request()->data->getData();
+    $client = trim($donnees['client'] ?? '');
+    $menu = $donnees['menu'] ?? '';
+    $couverts = $donnees['couverts'] ?? '';
 
-        // Récupérer les dates
-    $date_debut = $donnees['date_debut'];
-    $date_fin = $donnees['date_fin'];
-    $date_jour = $donnees['date_jour'];
+    $date_debut = $donnees['date_debut'] ?? '';
+    $date_fin = $donnees['date_fin'] ?? '';
+    $date_jour = $donnees['date_jour'] ?? '';
 
-
-    // Vérification
     $p = DateTime::createFromFormat('!Y-m-d', $date_debut);
     $validep = $p !== false && $p->format('Y-m-d') === $date_debut;
 
@@ -50,31 +85,42 @@ Flight::route('POST /reserver', function () {
     $j = DateTime::createFromFormat('!Y-m-d', $date_jour);
     $validej = $j !== false && $j->format('Y-m-d') === $date_jour;
 
+    $type = 'erreur';
+    $message = null;
 
-    // R1
     if (strlen($client) < 1 || strlen($client) > 40) {
         $message = "R1 : Nom du client invalide";
-    }
-    elseif (!ctype_digit($couverts) || (int)$couverts < 1 || (int)$couverts > 50) {
+    } elseif (!ctype_digit((string) $couverts) || (int) $couverts < 1 || (int) $couverts > 50) {
         $message = "R1 : Nombre de couverts invalide";
-    }
-    elseif (!in_array($menu, ['classique', 'zebu'])) {
+    } elseif (!in_array($menu, ['classique', 'zebu'], true)) {
         $message = "R1 : Menu invalide";
-    }
-    else {
-        
+    } elseif (!$validep || !$valided || !$validej || $date_fin < $date_debut) {
+        $message = "R2 : Dates invalides";
+    } else {
+        $erreurR3 = verifierR3($date_jour, $date_debut);
+        if ($erreurR3 !== null) {
+            $message = $erreurR3;
+        } else {
+            $erreurR4 = verifierR4($pdo, $date_debut, $date_fin, (int) $couverts);
+            if ($erreurR4 !== null) {
+                $message = $erreurR4;
+            } else {
                 $sql = "INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
                 $req = $pdo->prepare($sql);
-                $req->execute([ $client, $menu, $couverts, $date_debut, $date_fin, 0, 'confirmee', $date_jour ]);
-    }            
+                $req->execute([$client, $menu, (int) $couverts, $date_debut, $date_fin, 0, 'confirmee', $date_jour]);
+                $message = "Réservation enregistrée.";
+                $type = 'succes';
+            }
+        }
+    }
 
     Flight::render('accueil', [
         'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
         'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-        'message' => $message ?? null ,
-        'type' => 'succes',       
-        'saisie' => [],           
-        'dateJour' => '2026-03-02',
+        'message' => $message,
+        'type' => $type,
+        'saisie' => $donnees,
+        'dateJour' => $validej ? $date_jour : '2026-03-02',
     ]);
 });
 
