@@ -16,7 +16,7 @@ Une ligne par tâche (ou par correction importante).
 |---|---|---|---|---|
 | 2026-12-18 15:26 | T1 et T2 | a0cf2c1  | 1-9 |ETU005042 : Mety en gros |
 | 2026-12-18 15:26 | T4 | a0cf2c1  | | |
-| 2026-12-18 16:24 | T6 |  | N2-10 - N2-19 | ETU005042 :  |
+| 2026-12-18 16:24 | T6 | d80c77a | N2-10 - N2-19 | ETU005042 :  |
 
 ## Difficultés rencontrées
 
