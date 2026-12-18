@@ -14,8 +14,8 @@ Une ligne par demande.
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
-| 1 | 18-12-2026 | Meta IA | Comprendre et corriger l'erreur 500 pendant l'ajout d'une réservation. | Modifiée : j'ai corrigé le nom de la variable de connexion a la base de donnees. Il fallait utiliser le bon nom de variable . | Apres l'ajout d'une réservation est ok  | |
-| 2 | 18-12-2026 | Gemini | Corriger l'erreur 500 lors de l'annulation d'une réservation. | Modifiée : supprimer la double declaration de la focntion | Les tests d'annulation retournaient encore une erreur 500. tester . |  |
+| 1 | 18-12-2026 16 : 35 | Meta IA | Comprendre et corriger l'erreur 500 pendant l'ajout d'une réservation. | Modifiée : j'ai corrigé le nom de la variable de connexion a la base de donnees. Il fallait utiliser le bon nom de variable . | Apres l'ajout d'une réservation est ok  | |
+| 2 | 18-12-2026 16 : 35 | Gemini | Corriger l'erreur 500 lors de l'annulation d'une réservation. | Modifiée : supprimer la double declaration de la focntion | Les tests d'annulation retournaient encore une erreur 500. tester . |  |
 
 ## Bilan personnel
 
