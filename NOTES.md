@@ -86,14 +86,15 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ## Réponses aux questions de réflexion
 
+
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Contournement facile  
+2. Annulation (R4) filtre par WHERE 
+3. Ordre fixe : evite les crash en cascade 
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. entier vs flottant 
+2. garder la trace 
+3. tests reproductive
