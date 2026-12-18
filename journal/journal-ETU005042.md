@@ -26,6 +26,8 @@ creation d'une fonction verifR4 .
 probleme : je ne sais pas trop comment faire pour executer une requete dans une fonction .
 la boucle infini aussi
 
+l'ordre r5 -> r6->r7 etait complique
+
 ## Apprentissages
 
 (Deux ou trois phrases : une notion maintenant comprise, une erreur à ne plus faire.)

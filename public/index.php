@@ -63,6 +63,36 @@ function verifierR4($pdo, $debut, $fin, $couverts) {
     return null;
 }
 
+
+function calculerMontant(PDO $pdo, string $menu, int $couverts, string $dateDebut, string $dateFin, string $dateJour): int
+{
+    $stmt = $pdo->prepare('SELECT prix FROM menus WHERE code = ?');
+    $stmt->execute([$menu]);
+    $prixUnitaire = (int) $stmt->fetchColumn();
+
+    $debut = new DateTime($dateDebut);
+    $fin   = new DateTime($dateFin);
+    $jour  = new DateTime($dateJour);
+
+    $nbJours = $debut->diff($fin)->days + 1;
+    $repas   = $couverts * $nbJours;
+
+    // R5 : base + majoration express (écart 2 à 4 jours)
+    $montant = $repas * $prixUnitaire;
+    $ecart   = (int) $jour->diff($debut)->format('%r%a');
+    if ($ecart >= 2 && $ecart <= 4) {
+        $montant = intdiv($montant * 110, 100);
+    }
+
+    // R6 : remise grand groupe (repas >= 100)
+    if ($repas >= 100) {
+        $montant = intdiv($montant * 90, 100);
+    }
+
+    // R7 : arrondi à la centaine d'Ariary supérieure
+    return (int) (ceil($montant / 100) * 100);
+}
+
 /////////////////////////// Post /reserver
 
 Flight::route('POST /reserver', function () {
@@ -105,10 +135,13 @@ Flight::route('POST /reserver', function () {
             if ($erreurR4 !== null) {
                 $message = $erreurR4;
             } else {
+                $montant = calculerMontant($pdo, $menu, (int) $couverts, $date_debut, $date_fin, $date_jour);
+
                 $sql = "INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
                 $req = $pdo->prepare($sql);
-                $req->execute([$client, $menu, (int) $couverts, $date_debut, $date_fin, 0, 'confirmee', $date_jour]);
-                $message = "Réservation enregistrée.";
+                $req->execute([$client, $menu, (int) $couverts, $date_debut, $date_fin, $montant, 'confirmee', $date_jour]);
+
+                $message = "Réservation enregistrée — montant " . number_format($montant, 0, '', ' ') . " Ar.";
                 $type = 'succes';
             }
         }

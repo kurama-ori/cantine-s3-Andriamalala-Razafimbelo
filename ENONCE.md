@@ -231,17 +231,17 @@ Tous les prix sont des multiples de 500 : un calcul de 10 % en division entière
 
 Date du jour : `2026-03-02` pour tous les cas.
 
-| N° | Cas | Entrée | Résultat attendu |
-|---|---|---|---|
-| N2-01 | R5 · Prix de base, menu classique | client « Rakoto » ; menu classique ; couverts « 20 » ; du « 2026-04-10 » au « 2026-04-10 » | Accepté — montant 60 000 Ar |
-| N2-02 | R5 · Menu zébu sur 2 jours | client « Rakoto » ; menu zebu ; couverts « 10 » ; du « 2026-04-13 » au « 2026-04-14 » | Accepté — montant 90 000 Ar |
-| N2-03 | R5 · Début dans 5 jours : pas de majoration | client « Rakoto » ; menu classique ; couverts « 10 » ; du « 2026-03-07 » au « 2026-03-07 » | Accepté — montant 30 000 Ar |
-| N2-04 | R5 · Début dans 4 jours : majoration | client « Rakoto » ; menu classique ; couverts « 10 » ; du « 2026-03-06 » au « 2026-03-06 » | Accepté — montant 33 000 Ar |
-| N2-05 | R5 + R7 · Majoration puis arrondi (zébu, 1 couvert) | client « Rakoto » ; menu zebu ; couverts « 1 » ; du « 2026-03-05 » au « 2026-03-05 » | Accepté — montant 5 000 Ar |
-| N2-06 | R6 · 99 repas : pas de remise | client « Rakoto » ; menu classique ; couverts « 33 » ; du « 2026-05-05 » au « 2026-05-07 » | Accepté — montant 297 000 Ar |
-| N2-07 | R6 · 100 repas : remise | client « Rakoto » ; menu classique ; couverts « 25 » ; du « 2026-05-12 » au « 2026-05-15 » | Accepté — montant 270 000 Ar |
-| N2-08 | R6 + R7 · Remise puis arrondi (zébu, 105 repas) | client « Rakoto » ; menu zebu ; couverts « 21 » ; du « 2026-05-18 » au « 2026-05-22 » | Accepté — montant 425 300 Ar |
-| N2-09 | R5 + R6 + R7 · Majoration, remise et arrondi (zébu, 105 repas) | client « Rakoto » ; menu zebu ; couverts « 21 » ; du « 2026-03-04 » au « 2026-03-08 » | Accepté — montant 467 800 Ar |
+| N°    | Cas                                                            | Entrée                                                                                     | Résultat attendu             |
+| ----- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ---------------------------- |
+| N2-01 | R5 · Prix de base, menu classique                              | client « Rakoto » ; menu classique ; couverts « 20 » ; du « 2026-04-10 » au « 2026-04-10 » | Accepté — montant 60 000 Ar  |
+| N2-02 | R5 · Menu zébu sur 2 jours                                     | client « Rakoto » ; menu zebu ; couverts « 10 » ; du « 2026-04-13 » au « 2026-04-14 »      | Accepté — montant 90 000 Ar  |
+| N2-03 | R5 · Début dans 5 jours : pas de majoration                    | client « Rakoto » ; menu classique ; couverts « 10 » ; du « 2026-03-07 » au « 2026-03-07 » | Accepté — montant 30 000 Ar  |
+| N2-04 | R5 · Début dans 4 jours : majoration                           | client « Rakoto » ; menu classique ; couverts « 10 » ; du « 2026-03-06 » au « 2026-03-06 » | Accepté — montant 33 000 Ar  |
+| N2-05 | R5 + R7 · Majoration puis arrondi (zébu, 1 couvert)            | client « Rakoto » ; menu zebu ; couverts « 1 » ; du « 2026-03-05 » au « 2026-03-05 »       | Accepté — montant 5 000 Ar   |
+| N2-06 | R6 · 99 repas : pas de remise                                  | client « Rakoto » ; menu classique ; couverts « 33 » ; du « 2026-05-05 » au « 2026-05-07 » | Accepté — montant 297 000 Ar |
+| N2-07 | R6 · 100 repas : remise                                        | client « Rakoto » ; menu classique ; couverts « 25 » ; du « 2026-05-12 » au « 2026-05-15 » | Accepté — montant 270 000 Ar |
+| N2-08 | R6 + R7 · Remise puis arrondi (zébu, 105 repas)                | client « Rakoto » ; menu zebu ; couverts « 21 » ; du « 2026-05-18 » au « 2026-05-22 »      | Accepté — montant 425 300 Ar |
+| N2-09 | R5 + R6 + R7 · Majoration, remise et arrondi (zébu, 105 repas) | client « Rakoto » ; menu zebu ; couverts « 21 » ; du « 2026-03-04 » au « 2026-03-08 »      | Accepté — montant 467 800 Ar |
 
 ### La règle d'annulation
 
@@ -289,12 +289,12 @@ Répondez en quelques phrases dans `NOTES.md`.
 
 ### Répartition du binôme (niveau 2)
 
-| Tâche | Contenu | Responsable | Relecture croisée |
-|---|---|---|---|
-| T5 | R5, R6, R7 : calcul du montant (une fonction à part), enregistrement et message | B | A |
-| T6 | Route `POST /annuler/@id` et règle R8 | A | B |
-| T7 | Jeux d'essai du niveau 2 : chacun teste le code de l'autre. Réponses aux questions. | A et B | |
-| T8 | Journaux, étiquette `niveau-2`, vérification du dépôt en ligne | A et B | |
+| Tâche | Contenu                                                                             | Responsable | Relecture croisée |
+| ----- | ----------------------------------------------------------------------------------- | ----------- | ----------------- |
+| T5    | R5, R6, R7 : calcul du montant (une fonction à part), enregistrement et message     | B           | A                 |
+| T6    | Route `POST /annuler/@id` et règle R8                                               | A           | B                 |
+| T7    | Jeux d'essai du niveau 2 : chacun teste le code de l'autre. Réponses aux questions. | A et B      |                   |
+| T8    | Journaux, étiquette `niveau-2`, vérification du dépôt en ligne                      | A et B      |                   |
 
 **Fin du niveau 2** : poser l'étiquette `niveau-2` sur le dernier commit du niveau.
 
