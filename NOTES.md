@@ -1,13 +1,12 @@
 # NOTES du binôme
 
 ## Le binôme
+|            | Nom et prénom               | Numéro d'étudiant | Identifiant GitHub ou GitLab |
+| ---------- | --------------------------- | ----------------- | ---------------------------- |
+| Étudiant A | Andriamalala Magy Tsitoha   | ETU004735         | kurama-ori                   |
+| Étudiant B | Razafimbelo Anjarasoa Johan | ETU005042         | johanRAZA                    |
 
-| | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
-|---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
-
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/kurama-ori/cantine-s3-Andriamalala-Razafimbelo.git
 
 ---
 
