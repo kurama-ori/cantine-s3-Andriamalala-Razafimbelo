@@ -3,9 +3,8 @@
 declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
-
+Flight::set('flight.debug',true);
 use App\Database;
-
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
 // Page d'accueil : formulaire de réservation et liste des réservations.
