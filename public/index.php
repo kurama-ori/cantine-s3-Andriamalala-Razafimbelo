@@ -98,6 +98,7 @@ function calculerMontant(PDO $pdo, string $menu, int $couverts, string $dateDebu
 Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();
     $donnees = Flight::request()->data->getData();
+
     $client = trim($donnees['client'] ?? '');
     $menu = $donnees['menu'] ?? '';
     $couverts = $donnees['couverts'] ?? '';
@@ -118,6 +119,7 @@ Flight::route('POST /reserver', function () {
     $type = 'erreur';
     $message = null;
 
+    // R1 : verifier les informations
     if (strlen($client) < 1 || strlen($client) > 40) {
         $message = "R1 : Nom du client invalide";
     } elseif (!ctype_digit((string) $couverts) || (int) $couverts < 1 || (int) $couverts > 50) {
@@ -127,22 +129,51 @@ Flight::route('POST /reserver', function () {
     } elseif (!$validep || !$valided || !$validej || $date_fin < $date_debut) {
         $message = "R2 : Dates invalides";
     } else {
+
+        // R3 : verifier le delai
         $erreurR3 = verifierR3($date_jour, $date_debut);
+
         if ($erreurR3 !== null) {
             $message = $erreurR3;
         } else {
+
+            // R4 : verifier la capacite
             $erreurR4 = verifierR4($pdo, $date_debut, $date_fin, (int) $couverts);
+
             if ($erreurR4 !== null) {
                 $message = $erreurR4;
             } else {
-                $montant = calculerMontant($pdo, $menu, (int) $couverts, $date_debut, $date_fin, $date_jour);
 
-                $sql = "INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-                $req = $pdo->prepare($sql);
-                $req->execute([$client, $menu, (int) $couverts, $date_debut, $date_fin, $montant, 'confirmee', $date_jour]);
+                // B1 : verifier les reservations du meme client
+                $erreurB1 = verifierB1($pdo, $client, $date_debut, $date_fin);
 
-                $message = "Réservation enregistrée — montant " . number_format($montant, 0, '', ' ') . " Ar.";
-                $type = 'succes';
+                if ($erreurB1 !== null) {
+                    $message = $erreurB1;
+                } else {
+
+                    // R5, R6 et R7 : calculer le montant
+                    $montant = calculerMontant($pdo, $menu, (int) $couverts, $date_debut, $date_fin, $date_jour);
+
+                    // Enregistrer la reservation
+                    $sql = "INSERT INTO reservations
+                    (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+                    $req = $pdo->prepare($sql);
+                    $req->execute([
+                        $client,
+                        $menu,
+                        (int) $couverts,
+                        $date_debut,
+                        $date_fin,
+                        $montant,
+                        'confirmee',
+                        $date_jour
+                    ]);
+
+                    $message = "Réservation enregistrée — montant " . number_format($montant, 0, '', ' ') . " Ar.";
+                    $type = 'succes';
+                }
             }
         }
     }
@@ -156,6 +187,7 @@ Flight::route('POST /reserver', function () {
         'dateJour' => $validej ? $date_jour : '2026-03-02',
     ]);
 });
+
 
 
 
@@ -240,6 +272,26 @@ Flight::route('POST /annuler/@id', function ($id) {
         'dateJour' => $validej ? $date_jour : '2026-03-02'
     ]);
 });
+
+function verifierB1($pdo, $client, $debut, $fin) {
+
+    $sql = "SELECT COUNT(*) FROM reservations
+            WHERE LOWER(TRIM(client)) = LOWER(TRIM(?))
+            AND statut = 'confirmee'
+            AND date_debut <= ?
+            AND date_fin >= ?";
+
+    $req = $pdo->prepare($sql);
+    $req->execute([$client, $fin, $debut]);
+
+    if ($req->fetchColumn() > 0) {
+        return "B1 : Ce client a deja une reservation sur cette periode.";
+    }
+
+    return null;
+}
+
+
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
