@@ -15,6 +15,10 @@ Une ligne par tâche (ou par correction importante).
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 | ---- | ----- | ---- | ---- | ----|
 | 2026-12-18 16:04 | T3 |   | 10-14 |ETU004735 : Ca va , c est bien de separer en fonction |
+| 2026-12-18 16:04 | T5 |   | sur le web |ETU004735 : facile a lire et propre  |
+| 2026-12-18 16:04 | T7 |   | sur le web |ETU004735 : c'est ok |
+| 2026-12-18 16:04 | T8 |   | sur le web |ETU004735 :  |
+| 2026-12-18 16:04 | B1 |   |  | |
 
 ## Difficultés rencontrées
 
