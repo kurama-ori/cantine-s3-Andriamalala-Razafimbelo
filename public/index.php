@@ -61,35 +61,12 @@ Flight::route('POST /reserver', function () {
     elseif (!in_array($menu, ['classique', 'zebu'])) {
         $message = "R1 : Menu invalide";
     }
-
-    // R2
-    else if (!$validep || !$valided || !$validej) {
-        $message = "R2 : Format de date invalide";
-    }
     else {
-        $premier_j = new DateTime($date_debut);
-        $dernier_j = new DateTime($date_fin);
-
-        $duree = $premier_j->diff($dernier_j)->days + 1;
-
-        if ($dernier_j < $premier_j || $duree > 5) {
-            $message = "R2 : Période invalide";
-        }
-        else {
-            $jour_actuel = new DateTime($date_jour);
-
-            // R3
-            if ($jour_actuel->diff($premier_j)->days < 2 || $premier_j < $jour_actuel) {
-                $message = "R3 : Réservation trop proche";
-            }
-            else {
-                /// ok tous de atsokoka 
+        
                 $sql = "INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
                 $req = $pdo->prepare($sql);
                 $req->execute([ $client, $menu, $couverts, $date_debut, $date_fin, 0, 'confirmee', $date_jour ]);
-            }
-        }
-    }
+    }            
 
     Flight::render('accueil', [
         'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
