@@ -159,13 +159,87 @@ Flight::route('POST /reserver', function () {
 
 
 
+Flight::route('POST /annuler/@id', function ($id) {
 
-Flight::route('POST /annuler/@id', function (string $id) {
-    // $id vient de l'adresse : /annuler/6 donne '6'
+    $pdo = Database::connexion();
+
+
+    /// maka donne 
+    $donnees = Flight::request()->data->getData();
+    $date_jour = $donnees['date_jour'] ?? '';
+
+    $j = DateTime::createFromFormat('!Y-m-d', $date_jour);
+    $validej = $j !== false && $j->format('Y-m-d') === $date_jour;
+
+    //// invalide
+    if (!$validej) {
+        $message = "R8 : Date du jour invalide";
+        $type = "erreur";
+    }
+    else {
+
+        // Recure les invalides 
+        $sql = "SELECT * FROM reservations WHERE id = ?";
+        $req = $pdo->prepare($sql);
+        $req->execute([$id]);
+        $reservation = $req->fetch(PDO::FETCH_ASSOC);
+
+        // Verifier si c est deja ao 
+        if (!$reservation) {
+            $message = "R8 : Réservation inconnue";
+            $type = "erreur";
+        }
+        // Verifier si elle est deja 
+        elseif ($reservation['statut'] == 'annulee') {
+            $message = "R8 : Réservation déjà annulée";
+            $type = "erreur";
+        }
+        else {
+            // Calculer l'écart entre les deux dates
+            $aujourdhui = new DateTime($date_jour);
+            $debut = new DateTime($reservation['date_debut']);
+
+            $ecart = (int) $aujourdhui->diff($debut)->format('%r%a');
+            // R8 : réservation déjà commencée
+            if ($ecart < 0) {
+                $message = "R8 : Réservation déjà commencée";
+                $type = "erreur";
+            }
+            else {
+                // Calculer le pourcentage de remboursement
+                if ($ecart >= 7) {
+                    $pourcentage = 100;
+                }
+                elseif ($ecart >= 3) {
+                    $pourcentage = 50;
+                }
+                else {
+                    $pourcentage = 0;
+                }
+
+                // Calculer du vola remboursema 
+                $remboursement = (int) ($reservation['montant'] * $pourcentage / 100);
+
+                // Annuler la réservation
+                $sql = "UPDATE reservations SET statut = ?, date_annulation = ?, remboursement = ? WHERE id = ?";
+
+                $req = $pdo->prepare($sql);
+                $req->execute(['annulee', $date_jour, $remboursement, $id]);
+
+                $message = "Réservation annulée. Remboursement : " . number_format($remboursement, 0, ',', ' ') . " Ar (" . $pourcentage . "%)";
+                $type = "succes";
+            }
+        }
+    }
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => $message,
+        'type' => $type,
+        'saisie' => [],
+        'dateJour' => $validej ? $date_jour : '2026-03-02'
+    ]);
 });
-
-
-
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
